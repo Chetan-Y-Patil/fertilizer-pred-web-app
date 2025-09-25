@@ -1,0 +1,35 @@
+:root {
+  --green: #198754;
+  --green-700: #146c43;
+}
+
+.navbar-brand span {
+  font-weight: 600;
+}
+
+.card-title {
+  letter-spacing: 0.2px;
+}
+
+.btn-success {
+  background-color: var(--green);
+  border-color: var(--green);
+}
+.btn-success:hover {
+  background-color: var(--green-700);
+  border-color: var(--green-700);
+}
+
+.result-image {
+  width: 72px;
+  height: 72px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid #e5e5e5;
+}
+
+footer {
+  background: #f8fff8;
+}
+
+

@@ -1,0 +1,97 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row g-4">
+  <div class="col-lg-7">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h5 class="card-title text-success">Find the Right Fertilizer</h5>
+        <form method="post" action="{{ url_for('predict') }}" class="mt-3">
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label">Soil Color</label>
+              <select class="form-select" name="soil_color" required>
+                <option value="Dark Brown">Dark Brown</option>
+                <option value="Black">Black</option>
+                <option value="Red">Red</option>
+              </select>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Crop</label>
+              <select class="form-select" name="crop" required>
+                <option>Wheat</option>
+                <option>Sugarcane</option>
+                <option>Urad</option>
+                <option>Jowar</option>
+                <option>Groundnut</option>
+                <option>Tur</option>
+                <option>Cotton</option>
+              </select>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">Nitrogen</label>
+              <input type="number" step="any" name="nitrogen" class="form-control" required>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">Phosphorus</label>
+              <input type="number" step="any" name="phosphorus" class="form-control" required>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">Potassium</label>
+              <input type="number" step="any" name="potassium" class="form-control" required>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">pH</label>
+              <input type="number" step="any" name="ph" class="form-control" required>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">Rainfall (mm)</label>
+              <input type="number" step="any" name="rainfall" class="form-control" required>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">Temperature (°C)</label>
+              <input type="number" step="any" name="temperature" class="form-control" required>
+            </div>
+          </div>
+          <button class="btn btn-success mt-3" type="submit">Predict</button>
+        </form>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-5">
+    <div class="card shadow-sm h-100">
+      <div class="card-body">
+        <h6 class="text-success">Result</h6>
+        {% if result %}
+          <div class="d-flex align-items-center mb-3">
+            {% if fertilizer_image %}
+              <img src="{{ url_for('static', filename=fertilizer_image) }}" alt="Fertilizer" class="result-image me-3" onerror="this.onerror=null;this.src='{{ url_for('static', filename='images/fertilizer.jpg') }}'">
+            {% else %}
+              <img src="{{ url_for('static', filename='images/fertilizer.jpg') }}" alt="Fertilizer" class="result-image me-3">
+            {% endif %}
+            <div>
+              <div class="fs-5 fw-semibold">{{ result }}</div>
+              <div class="text-muted small">Recommended fertilizer</div>
+            </div>
+          </div>
+        {% else %}
+          <p class="text-muted">Fill the form and click Predict to see results.</p>
+        {% endif %}
+
+        <div class="mt-3">
+          <h6 class="text-success">Tips for You</h6>
+          <ul class="list-unstyled">
+            {% if tips and tips.soil_health %}
+              <li>Soil Health: <span class="fw-semibold">{{ tips.soil_health }}</span></li>
+            {% endif %}
+            {% if tips and tips.weather_advice %}
+              <li>Weather: <span class="fw-semibold">{{ tips.weather_advice }}</span></li>
+            {% endif %}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+
